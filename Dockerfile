@@ -2,7 +2,7 @@
 FROM registry.cheftin.cn/hub/node:20-alpine
 
 ENV PLAYWRIGHT_PACKAGE=playwright-core \
-    PLAYWRIGHT_WS_ENDPOINT=ws://playwright:8000 \
+    PLAYWRIGHT_WS_ENDPOINT=ws://playwright:8000/chatdoc \
     CORS_ORIGIN=* \
     ENABLE_CORS=true \
     SEARCH_MODE=playwright
