@@ -20,12 +20,11 @@ RUN --mount=type=bind,source=./,target=/builder \
     apk add --no-cache --virtual .native-build-deps python3 make g++ cmake && \
     export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 && \
     (npm ci || npm install) && \
-    npm install --no-save playwright-core@1.39.0 && \
-    npm cache clean --force && \
-    apk del .native-build-deps && \
     cp -a /builder/. /app/ && \
     npm run build && \
     npm prune --production && \
+    npm cache clean --force && \
+    apk del .native-build-deps && \
     addgroup -g 1001 -S nodejs && \
     adduser -S nodejs -u 1001 && \
     chown -R nodejs:nodejs /app
